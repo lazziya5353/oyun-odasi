@@ -218,3 +218,7 @@
 .is-oy.ka:hover,.is-oy.ka.on{border-color:var(--accent);color:var(--accent)}
 .is-oy.on{font-weight:700}
 @media (prefers-reduced-motion:reduce){.is-zar.atiliyor .is-kup,.is-zar.dur .is-kup{animation:none}}
+/* ipucu: kelimeler ayrı kutularda (telefonda da kelime arası belli olsun) */
+.cz-word.hint{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:1.1em;row-gap:2px;white-space:normal}
+.cz-word.hint .cz-k{white-space:nowrap}
+.cz-word.hint .cz-n{font-size:.62em;letter-spacing:0;color:var(--muted);font-weight:600}

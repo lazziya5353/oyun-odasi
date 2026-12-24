@@ -252,11 +252,11 @@ function renderTabu(body, s, lv){
     if (v.role === 'anlatici'){
       st.append(tabuEl('h3', '', '🗣 Sıra sende!'),
         tabuEl('p', 'note', v.mode === 'takim' ? 'Takım arkadaşların tahmin edecek, rakip takım kartını görüp yasaklı kelimeleri kontrol edecek.' : 'Herkes sesli tahmin edecek; bilen olunca onun adına bas.'),
-        tabuEl('p', 'note', 'Yasaklı kelimeleri ve kelimenin kendisini söyleme. Mikrofonun açık olsun!'));
+        tabuEl('p', 'note', 'Kelimenin kendisi, bir parçası ya da türevi (ör. “ütü masası” için “ütü”), kartın yasaklı kelimeleri, İngilizcesi, harf harf söylemek ve el kol hareketiyle göstermek yasak. Mikrofonun açık olsun!'));
       const b = tabuEl('button', 'btn primary tabu-big', '▶ Hazırım, başla'); b.onclick = () => tableAct({ type: 'basla' }); st.append(b);
     } else {
       st.append(tabuEl('h3', '', '⏳ ' + who + ' anlatmaya hazırlanıyor…'),
-        tabuEl('p', 'note', v.role === 'gozcu' ? 'Rakip takım anlatacak. Kartı sen de göreceksin: yasaklı kelime söylerse “TABU!”ya bas.' : v.role === 'tahminci' ? 'Dinle ve sesli tahmin et!' : 'Oynamak için masaya otur.'));
+        tabuEl('p', 'note', v.role === 'gozcu' ? 'Rakip takım anlatacak. Kartı sen de göreceksin: yasaklı kelimeyi ya da kelimenin bir parçasını söylerse “TABU!”ya bas.' : v.role === 'tahminci' ? 'Dinle ve sesli tahmin et!' : 'Oynamak için masaya otur.'));
     }
   } else if (v.phase === 'anlat'){
     if (v.card){

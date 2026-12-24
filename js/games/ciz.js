@@ -12,32 +12,32 @@ const CizCore = (() => {
     'astronot,itfaiyeci,doktor,aşçı,polis,futbol,basketbol,yüzme,kayak,balık tutmak,uyumak,koşmak,dans etmek,gülmek,ağlamak,' +
     'pamuk şeker,mangal,piknik,çaydanlık,semaver,nazar boncuğu,kebap,lahmacun,baklava,ayran,martı,vapur,minare,lale,çınar,' +
     'tren rayı,trafik lambası,yangın,çit,kuyu,değirmen,traktör,kamyon,ambulans,pusula,harita,hazine,dürbün,mıknatıs,pil,priz,' +
-    'zebra,gergedan,su aygırı,kanguru,koala,panda,kutup ayısı,fok,balina,denizatı,denizyıldızı,yengeç,ıstakoz,karides,midye,papağan,flamingo,leylek,kartal,karga,güvercin,tavus kuşu,devekuşu,horoz,civciv,kaz,hindi,koyun,keçi,kuzu,eşek,geyik,sincap,fare,köstebek,yarasa,kertenkele,bukalemun,dinozor,solucan,uğur böceği,sivrisinek,karınca,çekirge,akrep,ateşböceği,denizanası,kunduz,lama,leopar,kaplan,goril,tembel hayvan,su samuru,kuğu,ekmek,peynir,zeytin,yumurta,sucuk,çorba,makarna,pilav,mantı,döner,köfte,şiş kebap,kumpir,gözleme,pide,poğaça,kurabiye,kek,çikolata,lokum,sütlaç,krep,sandviç,tost,patates kızartması,sosis,patlamış mısır,nar,kiraz,şeftali,ananas,kivi,hindistan cevizi,avokado,brokoli,lahana,salatalık,biber,soğan,sarımsak,patates,kabak,bezelye,fındık,ceviz,bal,yoğurt,süt,limonata,buzdolabı,çamaşır makinesi,ütü,süpürge,saç kurutma makinesi,diş fırçası,diş macunu,tarak,havlu,sabun,küvet,duş,tuvalet,kanepe,koltuk,dolap,çekmece,halı,perde,yastık,battaniye,saksı,vazo,tablo,çerçeve,takvim,çalar saat,kumanda,şarj aleti,klavye,hoparlör,radyo,fotoğraf makinesi,mektup,zarf,gazete,defter,ataç,zımba,yapıştırıcı,pergel,hesap makinesi,tebeşir,kara tahta,sırt çantası,cüzdan,bozuk para,kredi kartı,bavul,termos,el feneri,kibrit,balta,kürek,tırmık,hortum,el arabası,iğne,iplik,düğme,fermuar,kemer,bere,kask,maske,pijama,mayo,şort,etek,gömlek,ceket,mont,bot,terlik,topuklu ayakkabı,papyon,küpe,kolye,bilezik,hastane,eczane,market,fırın,kütüphane,müze,stadyum,havalimanı,liman,istasyon,park,salıncak,kaydırak,tahterevalli,lunapark,dönme dolap,atlıkarınca,sirk,kamp ateşi,piramit,yel değirmeni,çeşme,havuz,kum kalesi,iskele,tekne,yelkenli,kano,sal,taksi,tramvay,metro,teleferik,itfaiye arabası,polis arabası,kepçe,vinç,paten,kızak,sörf tahtası,uçurtma,zeplin,sıcak hava balonu,uydu,uzay mekiği,gezegen,kuyruklu yıldız,kara delik,kar tanesi,buz dağı,çöl,vaha,palmiye,mağara,nehir,göl,kasırga,deprem,dolu,sis,gün batımı,yonca,gül,papatya,ayçiçeği,bambu,çam ağacı,yılbaşı ağacı,kozalak,zıplamak,uçmak,tırmanmak,düşmek,hapşırmak,esnemek,el sallamak,alkışlamak,sarılmak,selfie,şarkı söylemek,kitap okumak,yemek pişirmek,bulaşık yıkamak,kamp yapmak,bisiklet sürmek,dalış,paraşütle atlamak,buz pateni,bowling,golf,tenis,voleybol,masa tenisi,boks,okçuluk,güreş,halat çekme,saklambaç,seksek,ip atlamak,misket,vampir,zombi,mumya,cadı,peri,melek,dev,cüce,ninja,kovboy,dedektif,sihirbaz,bebek,dede,nine,gelin,damat,berber,garson,çiftçi,ressam,şarkıcı,futbolcu,hakem,kaleci,noel baba,korkuluk,süper kahraman,pelerin,kılıç,kalkan,ok ve yay,hazine sandığı,sihirli değnek,kristal küre,uçan halı,tek boynuzlu at,göz,burun,kulak,ağız,diş,saç,bıyık,sakal,el,ayak,parmak,kalp,beyin,iskelet,göbek,diz,bayrak,fes,kilim,cezve,kokoreç,midye dolma,çay bardağı,okey taşı,boğaz köprüsü,kız kulesi,galata kulesi,peri bacası,karagöz,davul zurna,horon,halay,nazar,tespih,çömlek,testi,kazan,tencere,tava,çatal,kaşık,bıçak,tabak,bardak,fincan,demlik,süzgeç,rende,oklava,hamur,kepçe kaşık,mikser,blender,tost makinesi,kahve makinesi,su ısıtıcısı,mikrodalga,ocak,davlumbaz,çöp kutusu,kova,paspas,mandal,çamaşır ipi,askı,ayakkabılık,kapı zili,posta kutusu,çit,bahçe cücesi,kuş yuvası,kümes,ahır,saman balyası,korkuluk,su kuyusu,köprü altı,tünel,trafik konisi,yaya geçidi,otoyol,benzinlik,park metre,sokak lambası,bank,heykel,gökdelen,asansör,yürüyen merdiven,anten,çanak anten,güneş paneli,rüzgar türbini,baraj,deniz kabuğu,inci,mercan,dalga,kum,ada,yarımada,pusula gülü,dürbün,mikroskop,teleskop,deney tüpü,mıknatıs,ampul,kibrit kutusu,mum ışığı,fener alayı,havai fişek,doğum günü pastası,hediye kutusu,balon demeti,konfeti,maske balo,karnaval,tiyatro,sinema,patlamış mısır kovası,bilet,kamera arkası,film şeridi,mikrofon sehpası,sahne,alkış,kupa,madalya,podyum,bitiş çizgisi,düdük,kronometre,' +
+    'zebra,gergedan,su aygırı,kanguru,koala,panda,kutup ayısı,fok,balina,denizatı,denizyıldızı,yengeç,ıstakoz,karides,midye,papağan,flamingo,leylek,kartal,karga,güvercin,tavus kuşu,devekuşu,horoz,civciv,kaz,hindi,koyun,keçi,kuzu,eşek,geyik,sincap,fare,köstebek,yarasa,kertenkele,bukalemun,dinozor,solucan,uğur böceği,sivrisinek,karınca,çekirge,akrep,ateşböceği,denizanası,kunduz,lama,leopar,kaplan,goril,tembel hayvan,su samuru,kuğu,ekmek,peynir,zeytin,yumurta,sucuk,çorba,makarna,pilav,mantı,döner,köfte,şiş kebap,kumpir,gözleme,pide,poğaça,kurabiye,kek,çikolata,lokum,sütlaç,krep,sandviç,tost,patates kızartması,sosis,patlamış mısır,nar,kiraz,şeftali,ananas,kivi,hindistan cevizi,avokado,brokoli,lahana,salatalık,biber,soğan,sarımsak,patates,kabak,bezelye,fındık,ceviz,bal,yoğurt,süt,limonata,buzdolabı,çamaşır makinesi,ütü,süpürge,saç kurutma makinesi,diş fırçası,diş macunu,tarak,havlu,sabun,küvet,duş,tuvalet,kanepe,koltuk,dolap,çekmece,halı,perde,yastık,battaniye,saksı,vazo,tablo,çerçeve,takvim,çalar saat,kumanda,şarj aleti,klavye,hoparlör,radyo,fotoğraf makinesi,mektup,zarf,gazete,defter,ataç,zımba,yapıştırıcı,pergel,hesap makinesi,tebeşir,kara tahta,sırt çantası,cüzdan,bozuk para,kredi kartı,bavul,termos,el feneri,kibrit,balta,kürek,tırmık,hortum,el arabası,iğne,iplik,düğme,fermuar,kemer,bere,kask,maske,pijama,mayo,şort,etek,gömlek,ceket,mont,bot,terlik,topuklu ayakkabı,papyon,küpe,kolye,bilezik,hastane,eczane,market,fırın,kütüphane,müze,stadyum,havalimanı,liman,istasyon,park,salıncak,kaydırak,tahterevalli,lunapark,dönme dolap,atlıkarınca,sirk,kamp ateşi,piramit,yel değirmeni,çeşme,havuz,kum kalesi,iskele,tekne,yelkenli,kano,sal,taksi,tramvay,metro,teleferik,itfaiye arabası,polis arabası,kepçe,vinç,paten,kızak,sörf tahtası,uçurtma,zeplin,sıcak hava balonu,uydu,uzay mekiği,gezegen,kuyruklu yıldız,kara delik,kar tanesi,buz dağı,çöl,vaha,palmiye,mağara,nehir,göl,kasırga,deprem,dolu,sis,gün batımı,yonca,gül,papatya,ayçiçeği,bambu,çam ağacı,yılbaşı ağacı,kozalak,zıplamak,uçmak,tırmanmak,düşmek,hapşırmak,esnemek,el sallamak,alkışlamak,sarılmak,selfie,şarkı söylemek,kitap okumak,yemek pişirmek,bulaşık yıkamak,kamp yapmak,bisiklet sürmek,dalış,paraşütle atlamak,buz pateni,bowling,golf,tenis,voleybol,masa tenisi,boks,okçuluk,güreş,halat çekme,saklambaç,seksek,ip atlamak,misket,vampir,zombi,mumya,cadı,peri,melek,dev,cüce,ninja,kovboy,dedektif,sihirbaz,bebek,dede,nine,gelin,damat,berber,garson,çiftçi,ressam,şarkıcı,futbolcu,hakem,kaleci,noel baba,korkuluk,süper kahraman,pelerin,kılıç,kalkan,ok ve yay,hazine sandığı,sihirli değnek,kristal küre,uçan halı,tek boynuzlu at,göz,burun,kulak,ağız,diş,saç,bıyık,sakal,el,ayak,parmak,kalp,beyin,iskelet,göbek,diz,bayrak,fes,kilim,cezve,kokoreç,midye dolma,çay bardağı,okey taşı,boğaz köprüsü,kız kulesi,galata kulesi,peri bacası,karagöz,davul zurna,horon,halay,nazar,tespih,çömlek,testi,kazan,tencere,tava,çatal,kaşık,bıçak,tabak,bardak,fincan,demlik,süzgeç,rende,oklava,hamur,mikser,blender,tost makinesi,kahve makinesi,su ısıtıcısı,mikrodalga,ocak,davlumbaz,çöp kutusu,kova,paspas,mandal,çamaşır ipi,askı,ayakkabılık,kapı zili,posta kutusu,bahçe cücesi,kuş yuvası,kümes,ahır,saman balyası,su kuyusu,tünel,trafik konisi,yaya geçidi,otoyol,benzinlik,park metre,sokak lambası,bank,heykel,gökdelen,asansör,yürüyen merdiven,anten,çanak anten,güneş paneli,rüzgar türbini,baraj,deniz kabuğu,inci,mercan,dalga,kum,yarımada,pusula gülü,mikroskop,teleskop,deney tüpü,kibrit kutusu,mum ışığı,fener alayı,havai fişek,doğum günü pastası,hediye kutusu,balon demeti,konfeti,maske balo,karnaval,tiyatro,sinema,bilet,film şeridi,mikrofon sehpası,sahne,alkış,kupa,madalya,podyum,bitiş çizgisi,düdük,kronometre,' +
     'çita,kobra,anakonda,piranha,orka,japon balığı,mors,pelikan,serçe,kanarya,muhabbet kuşu,saksağan,ağaçkakan,kolibri,kuzgun,şahin,' +
-    'akbaba,martı yuvası,ördek yavrusu,kurbağa yavrusu,tırtıl,koza,hamamböceği,sinek,yusufçuk,salyangoz kabuğu,istiridye,kalamar,vatoz,' +
+    'akbaba,ördek yavrusu,kurbağa yavrusu,tırtıl,koza,hamamböceği,sinek,yusufçuk,salyangoz kabuğu,istiridye,kalamar,vatoz,' +
     'kılıç balığı,balon balığı,palyaço balığı,yılan balığı,deniz kaplumbağası,kurt,çakal,sırtlan,yaban domuzu,domuz,manda,katır,' +
     'ren geyiği,alpaka,kokarca,hamster,gelincik,porsuk,rakun,armadillo,karıncayiyen,su kaplumbağası,iguana,kaplan yavrusu,aslan yelesi,' +
     'fil hortumu,zürafa boynu,kedi patisi,köpek kemiği,kuş kafesi,akvaryum,kedi kumu,tasma,mama kabı,şeftali ağacı,elma ağacı,' +
     'üzüm salkımı,muz kabuğu,karpuz dilimi,çilek reçeli,limon dilimi,portakal,mandalina,greyfurt,armut ağacı,erik,kayısı,incir,vişne,' +
     'böğürtlen,ahududu,yaban mersini,dut,hurma,kestane,fıstık,badem,mısır koçanı,bezelye kabuğu,enginar,pırasa,ıspanak,turp,pancar,' +
-    'mantar şapkası,kırmızı biber,acı biber,zencefil,dereotu,maydanoz,nane,fesleğen,hamburger menü,hot dog,taco,suşi,erişte,köri,ramen,' +
+    'mantar şapkası,kırmızı biber,acı biber,zencefil,dereotu,maydanoz,nane,fesleğen,hot dog,taco,suşi,erişte,köri,ramen,' +
     'donut,kruvasan,simit tablası,açma,çörek,pankek,waffle,sufle,tiramisu,cheesecake,kurabiye kavanozu,şeker kamışı,lolipop,sakız,' +
     'jelibon,akide şekeri,pamuk helva,dondurma külahı,milkshake,smoothie,kola,maden suyu,çay demliği,kahve fincanı,türk kahvesi,' +
     'meyve suyu,su şişesi,süt kutusu,yumurta kabı,sahanda yumurta,omlet,menemen,kuru fasulye,mercimek çorbası,karnıyarık,iskender,' +
     'adana kebap,çiğ köfte,tantuni,künefe,kadayıf,aşure,helva,pişmaniye,şömine,avize,abajur,sehpa,kitaplık,beşik,ranza,çekyat,puf,' +
-    'tabure,mutfak tezgahı,lavabo,musluk,klozet,şofben,kombi,kalorifer,klima,vantilatör,ısıtıcı,nem alma,priz uzatma,uzatma kablosu,' +
-    'anahtarlık,kilit dili,kapı kolu,kapı tokmağı,menteşe,çivi,vida,somun,anahtar takımı,pense,kerpeten,matkap,şerit metre,su terazisi,' +
-    'zımpara,merdiven basamağı,boya rulosu,boya kovası,el feneri pili,yangın tüpü,yangın alarmı,duman dedektörü,güvenlik kamerası,' +
+    'tabure,mutfak tezgahı,lavabo,musluk,klozet,şofben,kombi,kalorifer,klima,vantilatör,ısıtıcı,uzatma kablosu,' +
+    'anahtarlık,kapı kolu,kapı tokmağı,menteşe,çivi,vida,somun,anahtar takımı,pense,kerpeten,matkap,şerit metre,su terazisi,' +
+    'zımpara,merdiven basamağı,boya rulosu,boya kovası,yangın tüpü,yangın alarmı,duman dedektörü,güvenlik kamerası,' +
     'kapı dürbünü,zil düğmesi,diz üstü bilgisayar,tablet,akıllı saat,oyun konsolu,joystick,fare altlığı,web kamerası,yazıcı,tarayıcı,' +
     'usb bellek,hafıza kartı,modem,wifi,uydu anteni,drone,robot süpürge,sanal gerçeklik gözlüğü,üç boyutlu yazıcı,elektrikli scooter,' +
     'elektrikli araba,şarj istasyonu,powerbank,kablosuz kulaklık,akıllı telefon,emoji,kalp emojisi,gülen surat,ağlayan surat,kulübe,' +
-    'kale burcu,saray,iglo,ağaç ev,çiftlik evi,deniz feneri kulesi,saat kulesi,rüzgar gülü,değirmen taşı,kuyu kovası,köy evi,apartman,' +
-    'balkon,çatı,baca,kiremit,pencere pervazı,panjur,tente,bahçe kapısı,posta kutusu bayrağı,köpek kulübesi,kuş evi,arı kovanı,sera,' +
+    'kale burcu,saray,iglo,ağaç ev,çiftlik evi,saat kulesi,rüzgar gülü,değirmen taşı,kuyu kovası,köy evi,apartman,' +
+    'balkon,çatı,baca,kiremit,pencere pervazı,panjur,tente,bahçe kapısı,köpek kulübesi,kuş evi,arı kovanı,sera,' +
     'çadır kampı,karavan,kamp sandalyesi,bisiklet kaskı,dizlik,kar gözlüğü,kayak batonu,snowboard,buz hokeyi,hokey sopası,' +
     'beyzbol sopası,beyzbol eldiveni,amerikan futbolu,rugby topu,golf sopası,golf topu,bilardo,istaka,dart tahtası,dart oku,langırt,' +
     'masa futbolu,satranç atı,satranç şahı,piyon,zar atmak,iskambil kağıdı,maça ası,kupa ası,joker kartı,yapboz parçası,rubik küpü,' +
     'domino taşı,topaç,yoyo,su tabancası,su balonu,kum kovası,kürek kova,şişme bot,can simidi,deniz yatağı,şnorkel,palet,dalgıç tüpü,' +
-    'saat kulesi zili,kum saati düşmesi,güneş saati,takvim yaprağı,ajanda,not kağıdı,yapışkan not,dosya,klasör,raptiye,mantar pano,' +
+    'güneş saati,takvim yaprağı,ajanda,not kağıdı,yapışkan not,dosya,klasör,raptiye,mantar pano,' +
     'lastik silgi,kurşun kalem,tükenmez kalem,dolma kalem,mürekkep,fosforlu kalem,boya kalemi,pastel boya,suluboya,palet boya,şövale,' +
     'tuval,heykeltıraş,kil,çömlek çarkı,origami kuğu,kağıt uçak,kağıt gemi,konfeti topu,gitar penası,bateri,trompet,saksafon,flüt,' +
     'klarnet,akordeon,arp,çello,ukulele,bağlama,ney,zurna,darbuka,tef,zil,ksilofon,mızıka,nota,sol anahtarı,metronom,kulaklık seti,' +
@@ -82,6 +82,8 @@ const CizCore = (() => {
     const g = fold(guess), w = fold(word);
     if (!g) return 'yanlis';
     if (g === w) return 'dogru';
+    // kelimeyi başka bir şeyin içinde yazdıysa (ör. "kedicik") herkese gösterme, kelime ele verilmesin
+    if (w.length >= 3 && g.includes(w)) return 'yakin';
     if (w.length >= 4 && lev(g, w) <= 1) return 'yakin';
     return 'yanlis';
   }
@@ -104,10 +106,10 @@ if (typeof registerTableGame === 'function') (function(){
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK)) || []; } catch(e){ return []; } };
   function remember(w){ const h = hist(); h.push(w); try { localStorage.setItem(HK, JSON.stringify(h.slice(-Math.floor(C.WORDS.length * 0.75)))); } catch(e){} }
   function pickWords(st){
-    const h = hist();
-    let pool = C.WORDS.filter(w => !st.usedWords.includes(w) && !h.includes(w));
-    if (pool.length < 3) pool = C.WORDS.filter(w => !st.usedWords.includes(w));
-    return shuffle(pool.length >= 3 ? pool.slice() : C.WORDS.slice()).slice(0, 3);
+    const h = hist(), liste = C.WORDS;
+    let pool = liste.filter(w => !st.usedWords.includes(w) && !h.includes(w));
+    if (pool.length < 3) pool = liste.filter(w => !st.usedWords.includes(w));
+    return shuffle(pool.length >= 3 ? pool.slice() : liste.slice()).slice(0, 3);
   }
   function beginTurn(o){
     const st = o.state, here = seatedIds(o);
@@ -287,7 +289,14 @@ function renderCiz(body, s, lv){
   cz.deadline = Date.now() + (v.endsIn || 0);
   root.querySelector('.cz-round').textContent = v.phase === 'bitti' ? 'Oyun bitti' : 'Tur ' + Math.min(v.round, v.rounds) + '/' + v.rounds;
   const wd = root.querySelector('.cz-word');
-  if (v.phase === 'ciz') wd.textContent = v.word ? (drawing ? '✏️ ' : '✓ ') + v.word.toLocaleUpperCase('tr-TR') : v.mask.split('').join(' ') + '  (' + v.len + ')';
+  if (v.phase === 'ciz' && !v.word){
+    // her kelime ayrı kutuda: telefonda da boşluk kaybolmaz; yanında kelime kelime harf sayısı
+    wd.textContent = '';
+    const parca = v.mask.split(' ').filter(Boolean);
+    parca.forEach(k => { const e = document.createElement('span'); e.className = 'cz-k'; e.textContent = [...k].join(' '); wd.append(e); });
+    const n = document.createElement('small'); n.className = 'cz-n'; n.textContent = '(' + parca.map(k => [...k].length).join(' + ') + ')';
+    n.title = parca.length > 1 ? parca.length + ' kelime' : [...parca[0]].length + ' harf'; wd.append(n);
+  } else if (v.phase === 'ciz') wd.textContent = (drawing ? '✏️ ' : '✓ ') + v.word.toLocaleUpperCase('tr-TR');
   else wd.textContent = v.phase === 'sec' ? (drawing ? 'Bir kelime seç' : v.drawerName + ' kelime seçiyor…') : '';
   wd.classList.toggle('hint', v.phase === 'ciz' && !v.word);
   // oyuncular

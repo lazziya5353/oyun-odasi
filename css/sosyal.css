@@ -158,3 +158,11 @@
 .pk-durum{display:block;font-size:12.5px;color:var(--muted)}
 .pk-pop{position:fixed;z-index:85;box-shadow:0 20px 50px rgb(0 0 0 / .55);border-radius:18px;animation:pop-in .2s ease}
 .pk-mob{width:auto;margin:-2px -4px 14px}
+
+/* yılbaşı sayacı ve hafif kar */
+.yb-hap{display:inline-flex;align-items:center;gap:4px;width:auto;margin:10px 0 0;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#9fd8ff 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,#2b7a4b 55%,transparent),color-mix(in srgb,#a3262f 45%,transparent));color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgb(159 216 255 / .18)}
+.yb-hap:hover{filter:brightness(1.12)}
+.yb-hap.kisa{margin:0;padding:3px 10px;font-size:12px}
+.yb-hap.kutlama{background:linear-gradient(135deg,#d4a017,#e5303f)}
+.yb-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:54}
+@media (max-width:860px){ .yb-hap.kisa{padding:2px 8px;font-size:11px} }
