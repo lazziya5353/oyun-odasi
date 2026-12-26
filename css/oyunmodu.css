@@ -1,0 +1,31 @@
+/* 🎮 Oyun modu (js/oyunmodu.js): düz arka plan, sadece odadaki kişiler, hiçbir hareket yok */
+#oyunModBtn.on{background:var(--accent);color:#0f1218;border-color:transparent;font-weight:700}
+#oyunModBtn.on .lbl{display:inline!important}
+
+html.oyunmodu:has(#room:not([hidden])),html.oyunmodu:has(#room:not([hidden])) body{background:#0e1116!important}
+html.oyunmodu :is(#bgfx,#bgdim,.havafx,.yb-kar,.yb-hap.kisa),
+html.oyunmodu #room :is(.chan-panel,.mob-tabs,.deck,.screens,.main::before,.main::after,.viz,.kam-v,.wave,#masaToggle,#mixerBtn2,#profilBtn2,#arkBtn,#temaBtn2,#notifBtn2,#radioOpenBtn,#dinlenBtn,#dinlenBtn3,#dinlenTusBtn,#mobTemaBtn,.rc-eq){display:none!important}
+html.oyunmodu #room .main::before,html.oyunmodu #room .main::after,html.oyunmodu body::before,html.oyunmodu body::after{display:none!important}
+html.oyunmodu #room .person.kamerali .av-wrap{display:grid}
+html.oyunmodu #room .layout{grid-template-columns:minmax(0,1fr)}
+html.oyunmodu #room:has(.chat:not([hidden])) .layout{grid-template-columns:minmax(0,1fr) auto}
+html.oyunmodu #room :is(.top,.bar,.main,.stage){background:#0e1116!important}
+
+/* animasyon ve geçişler anında biter: bittiğini bekleyen kod takılmaz, ekranda hiçbir şey sürekli oynamaz */
+html.oyunmodu *,html.oyunmodu *::before,html.oyunmodu *::after{
+  animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;
+  transition-duration:0s!important;transition-delay:0s!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.oyunmodu #room *,html.oyunmodu #room *::before,html.oyunmodu #room *::after{box-shadow:none!important;text-shadow:none!important;filter:none!important}
+
+/* kişi kartları: sade; konuşanın çerçevesi kendi renginde kalınlaşır */
+html.oyunmodu #room .person{background:#171b23!important;border:2px solid #262c38!important}
+html.oyunmodu #room .person.speaking{border-color:var(--c)!important}
+html.oyunmodu #room .person .avatar{transform:none!important}
+html.oyunmodu #room .person .avatar::before,html.oyunmodu #room .person .avatar::after,html.oyunmodu #room .av-wrap::after{display:none!important}
+
+@media (max-width:860px){
+  #oyunModBtn{display:none!important}
+  html.oyunmodu #oyunModBtn{display:inline-flex!important;order:21;flex:1 1 100%;max-width:none!important;flex-direction:row!important;justify-content:center;gap:6px;font-size:14px!important;padding:9px!important}
+  html.oyunmodu #oyunModBtn::after{content:none!important}
+}

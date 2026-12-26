@@ -353,6 +353,7 @@ function animateSpeaker(card, state, lv, an, color){
   if (lv > 0.025) state._lastVoice = now;
   const speaking = now - (state._lastVoice || 0) < 300;      // kısa duraklamalarda sönmesin
   card.classList.toggle('speaking', speaking);
+  if (window.OYUNMODU && OYUNMODU.acik) return speaking ? state._lv : 0;   // oyun modunda sadece çerçeve rengi değişir
   const av = card.querySelector('.avatar');
   if (av){ const v = speaking ? state._lv.toFixed(3) : 0; av.style.setProperty('--lv', v); if (av.parentElement) av.parentElement.style.setProperty('--lv', v); }   // çerçeve de avatarla birlikte büyüsün
   drawViz(card, an, color, speaking);
@@ -385,6 +386,8 @@ function startMeters(){
       }
       document.querySelectorAll('[data-meter="' + p.id + '"]').forEach(el => paintMeter(el, lv));
     });
+    // oyun modu: saniyede ~7 ölçüm yeter, ışık ve müzik görseli çizilmez
+    if (window.OYUNMODU && OYUNMODU.acik){ setTimeout(() => requestAnimationFrame(loop), 140); return; }
     const room = $('room');
     if (room._glow !== glow){ room._glow = glow; room.style.setProperty('--glow', glow); }
     if (typeof drawMusicViz === 'function') drawMusicViz();

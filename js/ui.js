@@ -208,9 +208,10 @@ function flip(change){
 // ekran paylaşımı başlayınca katılımcılar kenara kayar, bitince ortaya döner
 const gamingActive = () => ((typeof openTable !== 'undefined' && !!openTable) || (typeof soloOpen !== 'undefined' && !!soloOpen)) && myChan().type === 'game';
 function updateStage(){
-  const gaming = gamingActive();
+  const om = !!(window.OYUNMODU && OYUNMODU.acik);   // oyun modunda oyun masası ve ekranlar gizli: kişiler ortada
+  const gaming = !om && gamingActive();
   $('room').classList.toggle('gaming', gaming);
-  const sharing = $('screens').children.length > 0 || gaming;
+  const sharing = !om && ($('screens').children.length > 0 || gaming);
   if ($('room').classList.contains('sharing') !== sharing) flip(() => $('room').classList.toggle('sharing', sharing));
   updateCount();
 }

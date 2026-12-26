@@ -47,7 +47,7 @@ const MASA = (() => {
   const benId = () => (typeof peer !== 'undefined' && peer && peer.id) || 'ben';
   const uygunKanal = () => typeof joined !== 'undefined' && joined && typeof myChan === 'function' && myChan().type !== 'game';
   const paylasim = () => { const r = document.getElementById('room'); return r && r.classList.contains('sharing'); };
-  const acik = () => S.mod === 'masa' && uygunKanal() && !paylasim();
+  const acik = () => !(window.OYUNMODU && OYUNMODU.acik) && S.mod === 'masa' && uygunKanal() && !paylasim();
 
   function kisiler(){
     const ls = [{ id: benId(), ben: true }];
@@ -546,6 +546,7 @@ const MASA = (() => {
   // ---------- döngü: kayma, konuşma halkası ----------
   let son = performance.now();
   function dongu(now){
+    if (window.OYUNMODU && OYUNMODU.acik){ setTimeout(() => requestAnimationFrame(dongu), 1000); return; }   // oyun modunda masa gizli
     requestAnimationFrame(dongu);
     const dt = Math.min(60, now - son); son = now;
     if (!S.kok || S.kok.hidden) return;

@@ -63,7 +63,7 @@
   const yeni = (ust) => ({ x: Math.random() * innerWidth, y: ust ? -10 : Math.random() * innerHeight, r: 1 + Math.random() * 2.4,
     hiz: 14 + Math.random() * 26, salin: Math.random() * Math.PI * 2, genlik: 6 + Math.random() * 14, a: .35 + Math.random() * .45 });
   function karBaslat(){
-    if (cv || !karAcik()) return;
+    if (cv || !karAcik() || (window.OYUNMODU && OYUNMODU.acik)) return;
     if (havaAcik()) return;   // kullanıcının kendi hava modu açıksa üst üste binmesin
     cv = document.createElement('canvas'); cv.className = 'yb-kar'; cv.setAttribute('aria-hidden', 'true');
     document.body.append(cv); ctx = cv.getContext('2d'); boyut();
@@ -77,7 +77,7 @@
     if (document.hidden) { son = t; return; }
     const dt = Math.min(.1, (t - son) / 1000); if (dt < 1 / 30) return;   // en çok 30 kare
     son = t;
-    if (havaAcik()){ karDurdur(); return; }
+    if (havaAcik() || (window.OYUNMODU && OYUNMODU.acik)){ karDurdur(); return; }
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     ctx.fillStyle = '#fff';
     for (const k of taneler){

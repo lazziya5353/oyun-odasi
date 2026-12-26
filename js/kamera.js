@@ -56,6 +56,7 @@
       if (!s.track || s.track.kind !== 'video') return;
       try { const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}];
         p.encodings[0].maxBitrate = a.br; p.encodings[0].maxFramerate = a.fps; p.encodings[0].scaleResolutionDownBy = a.kucult;
+        const iz = peers.get(call.peer); p.encodings[0].active = !(iz && iz.oyunmod);   // oyun modundakine kamera gönderme
         p.degradationPreference = 'balanced'; s.setParameters(p).catch(() => {}); } catch(e){}
     });
   }
@@ -79,6 +80,7 @@
     hepsiniAyarla();
   }
   window.kameraEsitle = esitle;
+  window.kameraHiz = id => { if (giden.has(id)) hizAyarla(giden.get(id)); };
   setInterval(() => { if (kamAkis && !kanalUygun()){ kapat(); return; } esitle(); }, 3000);
 
   // ---------- gelen kamera ----------

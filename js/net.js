@@ -556,6 +556,7 @@ function onData(id, d){
   if (typeof kayitOnData === 'function' && kayitOnData(id, d)) return;
   if (typeof dersOnData === 'function' && dersOnData(id, d)) return;
   if (typeof kameraOnData === 'function' && kameraOnData(id, d)) return;
+  if (typeof oyunModOnData === 'function' && oyunModOnData(id, d)) return;
 }
 
 function afterPeerStateChange(p){

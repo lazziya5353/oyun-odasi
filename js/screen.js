@@ -53,6 +53,8 @@ function tuneSender(call){
         prm.encodings[0].maxBitrate = br;
         prm.encodings[0].maxFramerate = q.fps;
         prm.encodings[0].scaleResolutionDownBy = a.scale;
+        // izleyen oyun modundaysa ona görüntü gönderme (ses gider)
+        const iz = peers.get(call.peer); prm.encodings[0].active = !(iz && iz.oyunmod);
         prm.degradationPreference = q.deg;
         a.uyg = { br, scale: a.scale };
       } else {
@@ -374,6 +376,7 @@ function watchReceiverStats(tile, p){
   let last = null, sifir = 0, siyah = 0, bildirildi = false;
   tile._statsTimer = setInterval(async () => {
     if (!tile.isConnected){ clearInterval(tile._statsTimer); return; }
+    if (window.OYUNMODU && OYUNMODU.acik){ last = null; sifir = siyah = 0; return; }   // görüntü bilerek durduruldu
     const pc = p.screenCall && p.screenCall.peerConnection; if (!pc) return;
     try {
       const rep = await pc.getStats();

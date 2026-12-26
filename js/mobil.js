@@ -47,6 +47,7 @@
       ['_kanal', '🗂', 'Kanallar']
     ]],
     ['Ayarlar', [
+      ['oyunModBtn', '🎮', 'Oyun modu'],
       ['mixerBtn2', null, 'Ses ayarı'], ['temaBtn2'], ['radioOpenBtn'], ['notifBtn2'],
       ['profilBtn2'], ['micTestBtn', null, 'Mik. test'], ['leaveBtn', '🚪', 'Ayrıl', 'kirmizi']
     ]]
