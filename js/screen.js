@@ -9,17 +9,17 @@ let localScreenTile = null;
 // neyi feda edeceğini söylüyoruz (oyunda netlik düşsün akıcılık kalsın; yazıda tersi).
 const QUALITY = {
   motion:   { label: '🎮 Oyun – en akıcı',      desc: '720p, 60 fps. Hızlı oyunlar için; internet zayıflarsa önce netlik düşer.', w: 1280, h: 720,  fps: 60, br: 3500000, deg: 'maintain-framerate',  hint: 'motion' },
-  balanced: { label: '⚖️ Dengeli – önerilen',   desc: '1080p, 30 fps. Çoğu oyun ve video için.',                                  w: 1920, h: 1080, fps: 30, br: 3000000, deg: 'balanced',            hint: 'motion' },
+  balanced: { label: '⚖️ Dengeli – önerilen',   desc: '1080p, 30 fps. Çoğu oyun ve video için.',                                  w: 1920, h: 1080, fps: 30, br: 3000000, deg: 'maintain-framerate',            hint: 'motion' },
   film:     { label: '🎬 Film',                  desc: '1080p, 30 fps, yüksek bit hızı ve stereo ses. İzleyende yarım saniyelik tampon: takılma yerine akıcı oynar.', w: 1920, h: 1080, fps: 30, br: 5000000, deg: 'maintain-framerate', hint: 'motion' },
   detail:   { label: '📄 Yazı / net görüntü',    desc: '1080p, 15 fps. Kod, menü, belge gibi yazının okunması gereken şeyler için.', w: 1920, h: 1080, fps: 15, br: 2000000, deg: 'maintain-resolution', hint: 'detail' },
   low:      { label: '🐢 Zayıf internet',        desc: '720p, 30 fps, düşük bit hızı. Yükleme hızın düşükse donmayı en aza indirir.', w: 1280, h: 720, fps: 30, br: 1200000, deg: 'balanced', hint: 'motion' }
 };
 let shareQ = QUALITY[store.get('oyunodasi-q')] ? store.get('oyunodasi-q') : 'balanced';
 
-// Otomatik kalite (ABR): her izleyiciye giden yayın 2 sn'de bir ölçülür. İnternet daralınca (kayıp, gecikme,
-// "bant genişliği" sınırı) bit hızı hemen düşer ve gerekirse çözünürlük küçülür – görüntü donmak yerine kısa süre
-// biraz bulanıklaşır. Bağlantı düzelince yavaş yavaş geri çıkar. Bilgisayar zorlanırsa (cpu) önce çözünürlük düşer.
-const ABR_MIN = 300000;
+// Otomatik kalite: bant genişliğine uyumu tarayıcının kendisi (WebRTC) yapar; net azalınca hız ve gerekirse çözünürlük
+// kendiliğinden düşer, düzelince geri çıkar. Biz sadece gerçekten sorun SÜRERSE (ağır paket kaybı / gecikme) tavanı
+// kısarız ve sorun geçer geçmez geri açarız. Erken ya da boş yere kısmak donma ve kalıcı bulanıklık yapıyordu.
+const ABR_MIN = 800000;
 function abrHedef(){
   const q = QUALITY[shareQ];
   const viewers = Math.max(1, outScreen.size);
@@ -31,7 +31,7 @@ function abrDurum(call){
     const q = QUALITY[shareQ];
     // kalabalıkta (3+ izleyici) "dengeli" 1080p yerine 720p başlar
     const kucult = shareQ === 'balanced' && outScreen.size >= 3 ? 1.5 : 1;
-    call._abr = { cap: abrHedef(), scale: kucult, taban: kucult, iyi: 0, son: null, uyg: null };
+    call._abr = { cap: abrHedef(), scale: kucult, taban: kucult, kotu: 0, cpu: 0, rahat: 0, minRtt: 0, uyg: null };
   }
   return call._abr;
 }
@@ -75,62 +75,66 @@ async function abrOlc(call){
   });
   return o;
 }
-function abrKarar(a, o, hedef, q){
-  // a: durum, o: ölçüm; durum değişti mi döner
-  const once = a.son; a.son = o;
-  const oncekiCap = a.cap, oncekiScale = a.scale;
-  const rttArtti = once && once.rtt && o.rtt > Math.max(0.35, once.rtt * 1.8);
-  const darBant = o.aob && o.aob < a.cap * 0.85;
-  const kotu = o.kayip > 0.05 || rttArtti || o.sebep === 'bandwidth' || darBant;
-  if (kotu){
-    a.iyi = 0;
-    let yeni = a.cap * (o.kayip > 0.1 ? 0.6 : 0.75);
-    // ölçülen boş hattın altına fazla inme: kayıp sürse de hattın yarısından aşağı düşmez
-    if (o.aob) yeni = Math.max(Math.min(yeni, o.aob * 0.8), Math.min(a.cap, o.aob * 0.5));
-    a.cap = Math.max(ABR_MIN, yeni);
-    // bit hızı çözünürlüğe yetmiyorsa çözünürlüğü de küçült (yazı modunda netlik korunur)
-    if (q.deg !== 'maintain-resolution'){
-      const piksel = (q.w * q.h) / (a.scale * a.scale) * q.fps;
-      if (a.cap / piksel < 0.03 && a.scale < 3) a.scale = Math.min(3, +(a.scale * 1.33).toFixed(2));
-    }
-  } else if (o.sebep === 'cpu'){
-    a.iyi = 0;
-    // kodlayıcının kendi uyumuna da zaman tanı: en fazla 6 sn'de bir küçült
-    a.cpu = (a.cpu || 0) + 1; a.cpuOldu = true;
-    if (a.cpu % 3 === 1 && a.scale < 3) a.scale = Math.min(3, +(a.scale * 1.33).toFixed(2));
-  } else if (o.kayip < 0.02 && o.sebep !== 'bandwidth'){
-    a.iyi++; a.cpu = 0;
-    // 2 ölçüm (4 sn) temizse her ölçümde biraz yüksel
-    if (a.iyi >= 2 && (a.cap < hedef || a.scale > a.taban)){
-      if (a.cap < hedef && (!o.aob || o.aob > a.cap * 1.2)) a.cap = Math.min(hedef, a.cap * 1.25);
-      if (a.scale > a.taban){
-        const piksel = (q.w * q.h) / Math.pow(a.scale / 1.33, 2) * q.fps;
-        if (a.cap / piksel >= 0.045 && a.iyi >= (a.cpuOldu ? 5 : 2)) a.scale = Math.max(a.taban, +(a.scale / 1.33).toFixed(2));
-      }
-    }
+function abrKarar(a, o, hedef){
+  // a: durum, o: ölçüm; ayar değişti mi döner
+  const onceCap = a.cap, onceScale = a.scale;
+  if (o.rtt) a.minRtt = a.minRtt ? Math.min(a.minRtt, o.rtt) : o.rtt;
+  const gecikme = o.rtt && a.minRtt && o.rtt > Math.max(0.4, a.minRtt * 2.5);
+  const kotu = o.kayip > 0.1 || gecikme;
+  a.kotu = kotu ? (a.kotu || 0) + 1 : 0;
+  if (a.kotu >= 3){ a.cap = Math.max(ABR_MIN, a.cap * 0.75); a.kotu = 1; }          // ~6 sn kesintisiz sorun
+  else if (!kotu && o.kayip < 0.05 && a.cap < hedef) a.cap = Math.min(hedef, a.cap * 1.3);
+  // bilgisayar uzun süre yetişemezse bir kademe küçült; ~40 sn rahatlayınca geri al
+  if (o.sebep === 'cpu'){
+    a.cpu = (a.cpu || 0) + 1; a.rahat = 0;
+    if (a.cpu >= 5 && a.scale < a.taban * 1.5){ a.scale = +(a.taban * 1.5).toFixed(2); a.cpu = 0; }
+  } else {
+    a.cpu = 0;
+    if (a.scale > a.taban && ++a.rahat >= 20){ a.scale = a.taban; a.rahat = 0; }
   }
-  return Math.abs(a.cap - oncekiCap) > oncekiCap * 0.05 || a.scale !== oncekiScale;
+  return Math.abs(a.cap - onceCap) > 1 || a.scale !== onceScale;
 }
 let abrTimer = 0;
 function abrBaslat(){
   clearInterval(abrTimer);
   abrTimer = setInterval(async () => {
     if (!screenStream){ clearInterval(abrTimer); return; }
-    const q = QUALITY[shareQ], hedef = abrHedef();
+    const hedef = abrHedef();
     for (const call of outScreen.values()){
       try {
         const o = await abrOlc(call); if (!o) continue;
         const a = abrDurum(call);
-        if (abrKarar(a, o, hedef, q)) tuneSender(call);
+        if (abrKarar(a, o, hedef)) tuneSender(call);
       } catch(e){}
     }
   }, 2000);
 }
 function tuneSenderSoon(call){ [0, 1500, 4000].forEach(ms => setTimeout(() => tuneSender(call), ms)); }
 
+// Ekran kartı H.264'ü donanımda sıkıştırabiliyorsa onu öne al: işlemciye yük binmez, oyun oynarken yayın takılmaz.
+// Donanım yoksa (ya da anlaşılamazsa) tarayıcının varsayılanı (VP8) kalır.
+let h264Donanim = null;
+async function h264Bak(){
+  if (h264Donanim !== null) return h264Donanim;
+  try {
+    const r = await navigator.mediaCapabilities.encodingInfo({ type: 'webrtc', video: { contentType: 'video/H264;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f', width: 1920, height: 1080, bitrate: 3000000, framerate: 30 } });
+    h264Donanim = !!(r.supported && r.powerEfficient);
+  } catch(e){ h264Donanim = false; }
+  return h264Donanim;
+}
+h264Bak();
+function h264One(sdp){
+  return sdp.replace(/m=video [^\r\n]*[\s\S]*?(?=\r\nm=|$)/g, blok => {
+    const h = [...blok.matchAll(/a=rtpmap:(\d+) H264\/90000/gi)].map(m => m[1]);
+    if (!h.length) return blok;
+    return blok.replace(/^(m=video \S+ \S+) ([^\r\n]*)/, (all, bas, list) => bas + ' ' + h.concat(list.split(' ').filter(pt => !h.includes(pt))).join(' '));
+  });
+}
+const sdpEkran = sdp => { const x = sdpHiFi(sdp); try { return h264Donanim ? h264One(x) : x; } catch(e){ return x; } };
+
 function callScreen(id){
   if (outScreen.has(id) || !screenStream) return;
-  const call = peer.call(id, screenStream, { metadata: { kind: 'screen', mode: shareInfo ? shareInfo.mode : shareQ, title: shareInfo ? shareInfo.title : '' }, sdpTransform: sdpHiFi });
+  const call = peer.call(id, screenStream, { metadata: { kind: 'screen', mode: shareInfo ? shareInfo.mode : shareQ, title: shareInfo ? shareInfo.title : '' }, sdpTransform: sdpEkran });
   if (!call) return;
   outScreen.set(id, call);
   call.on('close', () => { if (outScreen.get(id) === call) outScreen.delete(id); });
@@ -416,7 +420,7 @@ function watchReceiverStats(tile, p){
         return;
       }
       // kareler geliyor ama simsiyah (Netflix gibi korumalı içerik, tam ekran oyun, ekran kartı yakalama sorunu)
-      siyah = fps > 0 && simsiyahMi(tile) ? siyah + 1 : 0;
+      siyah = fps > 0 && mbps < 0.25 && simsiyahMi(tile) ? siyah + 1 : 0;
       if (siyah >= 3){
         setStats(tile, lines, '⚠ Görüntü simsiyah geliyor – yayıncı korumalı içerik (Netflix vb.) ya da tam ekran oyun paylaşıyor olabilir');
         if (!bildirildi && typeof hareket === 'function'){ bildirildi = true; hareket('kopma', p.name + ' ekranı simsiyah geliyor (' + (tur || '?') + ')' + (typeof taniDurum === 'function' ? ' | ' + taniDurum() : '')); }
@@ -433,7 +437,7 @@ function watchSenderStats(tile){
   let last = new Map();
   tile._statsTimer = setInterval(async () => {
     if (!tile.isConnected){ clearInterval(tile._statsTimer); return; }
-    let h = 0, fps = 0, bits = 0, n = 0, reason = '';
+    let h = 0, fps = 0, bits = 0, n = 0, reason = '', kod = '';
     const now = performance.now();
     for (const [id, call] of outScreen){
       const pc = call.peerConnection; if (!pc) continue;
@@ -442,6 +446,8 @@ function watchSenderStats(tile){
         rep.forEach(r => {
           if (r.type !== 'outbound-rtp' || r.kind !== 'video') return;
           n++;
+          const c = r.codecId && rep.get(r.codecId);
+          if (c) kod = c.mimeType.split('/')[1] + (r.powerEfficientEncoder === true ? ' · ekran kartı' : r.powerEfficientEncoder === false ? ' · işlemci' : '');
           h = Math.max(h, r.frameHeight || 0);
           fps = Math.max(fps, Math.round(r.framesPerSecond || 0));
           const l = last.get(id);
@@ -454,7 +460,7 @@ function watchSenderStats(tile){
     if (!n){ setStats(tile, ['İzleyen yok · ' + QUALITY[shareQ].label], ''); return; }
     const warn = reason === 'bandwidth' ? '⚠ Yükleme hızınız dar: kalite otomatik ayarlanıyor (sürerse “Zayıf internet”i seçebilirsiniz)'
       : reason === 'cpu' ? '⚠ Bilgisayarın zorlanıyor: çözünürlük otomatik düşürüldü' : '';
-    setStats(tile, ['Gönderiyor: ' + (h ? h + 'p · ' : '') + fps + ' fps · ' + n + ' izleyici · ' + bits.toFixed(1) + ' Mbps'], warn);
+    setStats(tile, ['Gönderiyor: ' + (h ? h + 'p · ' : '') + fps + ' fps · ' + n + ' izleyici · ' + bits.toFixed(1) + ' Mbps' + (kod ? ' · ' + kod : '')], warn);
   }, 2000);
 }
 function setStats(tile, lines, warn){

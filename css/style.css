@@ -703,3 +703,5 @@ html.dinlen:has(#dinlenUI.gizli), html.dinlen:has(#dinlenUI.gizli) body{cursor:n
 .prof-uyeler{display:grid;gap:4px;max-height:180px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .prof-uyeler[hidden]{display:none}
 #pBio{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;color:var(--fg)}
+/* ekran yayını varken yılbaşı karı gizlenir (yayın takılmasın) */
+html.yayin-var .yb-kar{display:none}

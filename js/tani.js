@@ -58,15 +58,22 @@
     const t = setInterval(() => { if (typeof joined !== 'undefined' && joined){ clearInterval(t); if (typeof toast === 'function') toast('🔄 Sayfa yenilendi, odaya kendiliğinden geri döndün'); } }, 1000);
     setTimeout(() => clearInterval(t), 60000); } } catch(e){}
 
-  // ---------- telefonda oyun açıkken arka planı durdur ----------
+  // ---------- ekran yayını varken (her cihaz) ya da telefonda oyun açıkken hareketli arka planı durdur ----------
   const dokunmatik = (() => { try { return matchMedia('(pointer:coarse)').matches; } catch(e){ return false; } })();
-  const oda = document.getElementById('room');
-  if (dokunmatik && oda && typeof OyunBG !== 'undefined'){
+  const oda = document.getElementById('room'), ekranlar = document.getElementById('screens');
+  if (oda && ekranlar){
     let durdurdu = false;
-    new MutationObserver(() => {
-      const oyunda = oda.classList.contains('gaming');
-      if (oyunda && !durdurdu && OyunBG.current){ durdurdu = true; OyunBG.pause(true); }
-      else if (!oyunda && durdurdu){ durdurdu = false; OyunBG.pause(false); }
-    }).observe(oda, { attributes: true, attributeFilter: ['class'] });
+    const bak = () => {
+      const yayin = ekranlar.children.length > 0;
+      const dur = yayin || (dokunmatik && oda.classList.contains('gaming'));
+      document.documentElement.classList.toggle('yayin-var', yayin);
+      if (dur === durdurdu) return;
+      durdurdu = dur;
+      if (typeof OyunBG !== 'undefined') OyunBG.pause(dur);
+      if (typeof OyunHava !== 'undefined') OyunHava.pause(dur);
+    };
+    const gozcu = new MutationObserver(bak);
+    gozcu.observe(oda, { attributes: true, attributeFilter: ['class'] });
+    gozcu.observe(ekranlar, { childList: true });
   }
 })();
